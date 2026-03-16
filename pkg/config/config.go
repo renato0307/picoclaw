@@ -368,6 +368,7 @@ type ChannelsConfig struct {
 	Pico       PicoConfig       `json:"pico"`
 	PicoClient PicoClientConfig `json:"pico_client"`
 	IRC        IRCConfig        `json:"irc"`
+	NATS       NATSConfig       `json:"nats"`
 }
 
 // GroupTriggerConfig controls when the bot responds in group chats.
@@ -820,6 +821,21 @@ func (c *IRCConfig) SetNickServPassword(password string) {
 func (c *IRCConfig) SetSASLPassword(password string) {
 	c.saslPassword = password
 	c.secDirty = true
+}
+
+type NATSConfig struct {
+	Enabled          bool                `json:"enabled"                    env:"PICOCLAW_CHANNELS_NATS_ENABLED"`
+	URL              string              `json:"url"                        env:"PICOCLAW_CHANNELS_NATS_URL"`
+	SubscribeSubject string              `json:"subscribe_subject"          env:"PICOCLAW_CHANNELS_NATS_SUBSCRIBE_SUBJECT"`
+	PublishSubject   string              `json:"publish_subject,omitempty"  env:"PICOCLAW_CHANNELS_NATS_PUBLISH_SUBJECT"`
+	QueueGroup       string              `json:"queue_group,omitempty"      env:"PICOCLAW_CHANNELS_NATS_QUEUE_GROUP"`
+	Username         string              `json:"username,omitempty"         env:"PICOCLAW_CHANNELS_NATS_USERNAME"`
+	Password         string              `json:"password,omitempty"         env:"PICOCLAW_CHANNELS_NATS_PASSWORD"`
+	Token            string              `json:"token,omitempty"            env:"PICOCLAW_CHANNELS_NATS_TOKEN"`
+	CredentialsFile  string              `json:"credentials_file,omitempty" env:"PICOCLAW_CHANNELS_NATS_CREDENTIALS_FILE"`
+	AllowFrom        FlexibleStringSlice `json:"allow_from"                 env:"PICOCLAW_CHANNELS_NATS_ALLOW_FROM"`
+	GroupTrigger     GroupTriggerConfig  `json:"group_trigger,omitempty"`
+	ReasoningChannelID string            `json:"reasoning_channel_id"       env:"PICOCLAW_CHANNELS_NATS_REASONING_CHANNEL_ID"`
 }
 
 type HeartbeatConfig struct {
