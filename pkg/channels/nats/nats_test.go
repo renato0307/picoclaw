@@ -17,7 +17,15 @@ import (
 func drainInbound(b *bus.MessageBus) (bus.InboundMessage, bool) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
-	return b.ConsumeInbound(ctx)
+	select {
+	case msg, ok := <-b.InboundChan():
+		if !ok {
+			return bus.InboundMessage{}, false
+		}
+		return msg, true
+	case <-ctx.Done():
+		return bus.InboundMessage{}, false
+	}
 }
 
 func TestNewNATSChannel(t *testing.T) {

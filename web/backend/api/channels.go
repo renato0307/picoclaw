@@ -28,6 +28,7 @@ var channelCatalog = []channelCatalogItem{
 	{Name: "maixcam", ConfigKey: "maixcam"},
 	{Name: "matrix", ConfigKey: "matrix"},
 	{Name: "irc", ConfigKey: "irc"},
+	{Name: "nats", ConfigKey: "nats"},
 }
 
 // registerChannelRoutes binds read-only channel catalog endpoints to the ServeMux.
