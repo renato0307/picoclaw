@@ -242,6 +242,7 @@
       "maixcam": "MaixCam",
       "matrix": "Matrix",
       "irc": "IRC",
+      "nats": "NATS",
       "weixin": "WeChat"
     },
     "weixin": {
@@ -366,6 +367,11 @@
         "channels": "IRC channels to join.",
         "requestCaps": "IRC capability list requested on connect.",
         "maxBase64FileSizeMiB": "Maximum size in MiB for converting local files to base64 before upload. 0 means unlimited. Applies only to local files, not URL uploads.",
+        "subscribeSubject": "NATS subject to subscribe to for incoming messages.",
+        "publishSubject": "NATS subject to publish responses to. If empty, replies are sent to the message reply subject.",
+        "queueGroup": "NATS queue group name for load-balanced message delivery.",
+        "credentialsFile": "Path to a NATS credentials file (.creds) for authentication.",
+        "username": "NATS username for authentication.",
         "genericField": "Used to configure {{field}}."
       }
     },

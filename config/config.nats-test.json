@@ -1,0 +1,58 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "~/.picoclaw/workspace",
+      "restrict_to_workspace": false,
+      "model_name": "claude-sonnet",
+      "max_tokens": 8192,
+      "temperature": 0.7,
+      "max_tool_iterations": 10
+    }
+  },
+  "model_list": [
+    {
+      "model_name": "claude-sonnet",
+      "model": "anthropic/claude-sonnet-4-6",
+      "api_key": "sk-ant-YOUR_KEY_HERE",
+      "api_base": "https://api.anthropic.com/v1"
+    }
+  ],
+  "channels": {
+    "nats": {
+      "enabled": true,
+      "url": "nats://localhost:4222",
+      "subscribe_subject": "picoclaw.in",
+      "publish_subject": "picoclaw.out",
+      "queue_group": "",
+      "allow_from": [],
+      "reasoning_channel_id": ""
+    }
+  },
+  "tools": {
+    "exec": {
+      "enabled": false
+    },
+    "cron": {
+      "enabled": false
+    },
+    "web": {
+      "enabled": false
+    },
+    "skills": {
+      "enabled": false
+    },
+    "media_cleanup": {
+      "enabled": false
+    }
+  },
+  "heartbeat": {
+    "enabled": false
+  },
+  "devices": {
+    "enabled": false
+  },
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 18791
+  }
+}

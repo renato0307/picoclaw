@@ -163,6 +163,8 @@ function isConfigured(
       )
     case "irc":
       return asString(config.server) !== ""
+    case "nats":
+      return asString(config.url) !== "" && asString(config.subscribe_subject) !== ""
     default:
       return false
   }
@@ -198,6 +200,8 @@ function getRequiredFieldKeys(channelName: string): string[] {
       return ["homeserver", "user_id", "access_token"]
     case "irc":
       return ["server"]
+    case "nats":
+      return ["url", "subscribe_subject"]
     default:
       return []
   }
@@ -225,6 +229,7 @@ const CHANNELS_WITHOUT_DOCS = new Set([
   "wecom",
   "matrix",
   "irc",
+  "nats",
   "whatsapp",
   "whatsapp_native",
 ])

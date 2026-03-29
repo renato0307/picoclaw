@@ -242,6 +242,7 @@
       "maixcam": "MaixCam",
       "matrix": "Matrix",
       "irc": "IRC",
+      "nats": "NATS",
       "weixin": "微信"
     },
     "weixin": {
@@ -366,6 +367,11 @@
         "channels": "要加入的 IRC 频道列表。",
         "requestCaps": "连接时请求的 IRC 扩展能力列表。",
         "maxBase64FileSizeMiB": "本地文件转为 base64 上传的最大体积，单位 MiB；0 表示不限制，仅影响本地文件，不影响 URL 直传。",
+        "subscribeSubject": "用于接收消息的 NATS subject。",
+        "publishSubject": "发送回复的 NATS subject。留空则使用消息自带的 reply subject。",
+        "queueGroup": "NATS 队列组名称，用于负载均衡消息分发。",
+        "credentialsFile": "NATS 鉴权凭据文件（.creds）的路径。",
+        "username": "NATS 用户名，用于鉴权。",
         "genericField": "用于配置{{field}}。"
       }
     },
